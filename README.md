@@ -1,4 +1,4 @@
-# Compras API
+# Compras 
 
 API REST em Node.js/Express para controlar compras: cadastro e login de usuários (JWT), consulta de produtos e realização de compras. Usa banco de dados **em memória** — nada para instalar além do Node.
 
