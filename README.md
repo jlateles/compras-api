@@ -89,9 +89,34 @@ Cada camada grava em seu arquivo dentro de `logs/` (também impressos no console
 
 Formato: `timestamp NÍVEL [Camada] [requestId] mensagem {dados}`. Toda requisição recebe um `requestId` (também devolvido no header `X-Request-Id`; você pode enviar o seu) que aparece em todas as camadas — para investigar um erro, busque o id no `app.log`. Erros inesperados (500) registram a stack completa. Senhas e tokens nunca são logados.
 
+## Testes automatizados
+
+Testes de API com **Mocha** + **Chai**, validando status code e o corpo da resposta contra os JSON Schemas do `src/docs/swagger.json` (Ajv). Relatório HTML com **Mochawesome**.
+
+1. Copie `.env.example` para `.env` e ajuste (`BASE_URL`, `USER_EMAIL`, `USER_PASSWORD`, `NEW_USER_PASSWORD`). O `.env` não é versionado.
+2. Suba a API em outro terminal (`npm start`). Os testes falham logo no início se ela estiver fora do ar.
+3. Execute:
+
+```powershell
+npm test
+```
+
+| Comando | O que faz |
+|---|---|
+| `npm test` | Todos os testes + relatório HTML em `reports/relatorio-testes.html` |
+| `npm run test:console` | Todos os testes com saída no terminal (sem HTML) |
+| `npm run test:health` / `test:auth` / `test:products` / `test:purchases` | Um módulo por vez |
+
+Estrutura (`test/`):
+
+- `health/`, `auth/`, `products/`, `purchases/`: scripts por módulo (23 testes, um por operação + status documentado).
+- `data/`: dados de teste em arquivos JSON (payloads, ids).
+- `helpers/`: funções reutilizáveis (`auth.js` login, `http.js` requisições, `schema.js` validação de schema, `data.js`, `env.js`, `hooks.js`).
+
+Observações: os testes criam dados na base em memória (um usuário e uma compra por execução, com baixa de estoque); reinicie a API para voltar ao seed. `GET /health` não tem schema no Swagger, então valida apenas status e estrutura do exemplo.
+
 ## Notas finais
 
-- Não há testes automatizados (serão criados depois).
 - O `JWT_SECRET` padrão serve apenas para desenvolvimento; defina outro fora dele.
 - Senhas são armazenadas com hash (bcrypt).
 - Um usuário só enxerga as próprias compras (compra de outro usuário retorna 404).

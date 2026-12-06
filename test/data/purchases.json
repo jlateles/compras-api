@@ -1,0 +1,14 @@
+{
+  "valid": {
+    "items": [
+      { "productId": 1, "quantity": 2 },
+      { "productId": 3, "quantity": 1 }
+    ],
+    "deliveryAddress": "Rua das Flores, 100 - São Paulo/SP"
+  },
+  "emptyItems": { "items": [] },
+  "outOfStock": { "items": [{ "productId": 7, "quantity": 1 }] },
+  "unauthorized": { "items": [{ "productId": 1, "quantity": 1 }] },
+  "invalidId": "abc",
+  "nonexistentId": 9999
+}
