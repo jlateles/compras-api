@@ -1,5 +1,7 @@
 # Compras 
 
+[![Testes de API](https://github.com/jlateles/compras-api/actions/workflows/tests.yml/badge.svg)](https://github.com/jlateles/compras-api/actions/workflows/tests.yml)
+
 API REST em Node.js/Express para controlar compras: cadastro e login de usuários (JWT), consulta de produtos e realização de compras. Usa banco de dados **em memória** — nada para instalar além do Node.
 
 ## Descrição
