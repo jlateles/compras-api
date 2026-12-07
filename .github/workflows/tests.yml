@@ -1,0 +1,72 @@
+name: Testes de API
+
+# Executa em todo pull request que aponta para a main (ao abrir, reabrir
+# ou quando novos commits são enviados para a branch do PR).
+on:
+  pull_request:
+    branches: [main]
+
+# Cancela execuções antigas do mesmo PR quando chega um commit novo.
+concurrency:
+  group: tests-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  testes:
+    name: Testes automatizados (npm test)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    env:
+      # Variáveis lidas pelos testes (equivalem ao .env local, que não é versionado).
+      # São dados do seed de teste da API, não segredos reais.
+      BASE_URL: http://localhost:3000
+      USER_EMAIL: ana@teste.com
+      USER_PASSWORD: Senha@123
+      NEW_USER_PASSWORD: Senha@123
+      PORT: 3000
+
+    steps:
+      - name: 1) Clonar o projeto
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: 2) Instalar dependências
+        run: npm ci
+
+      - name: 3) Iniciar a API
+        run: nohup npm start > api.log 2>&1 &
+
+      - name: 4) Aguardar a API ficar de pé (GET /health a cada 1 segundo)
+        run: |
+          for i in $(seq 1 30); do
+            if curl -fsS "$BASE_URL/health" > /dev/null 2>&1; then
+              echo "API respondeu em /health após ${i}s"
+              exit 0
+            fi
+            echo "Tentativa $i/30: API ainda não respondeu..."
+            sleep 1
+          done
+          echo "::error::A API não ficou de pé em 30 segundos. Log da API:"
+          cat api.log
+          exit 1
+
+      - name: 5) Executar os testes
+        run: npm test
+
+      - name: Publicar relatório HTML (Mochawesome)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-testes
+          path: reports/
+          if-no-files-found: ignore
+
+      - name: Exibir log da API em caso de falha
+        if: failure()
+        run: cat api.log
