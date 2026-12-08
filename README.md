@@ -117,6 +117,26 @@ Estrutura (`test/`):
 
 Observações: os testes criam dados na base em memória (um usuário e uma compra por execução, com baixa de estoque); reinicie a API para voltar ao seed. `GET /health` não tem schema no Swagger, então valida apenas status e estrutura do exemplo.
 
+## Pipeline (GitHub Actions)
+
+O workflow [`.github/workflows/tests.yml`](.github/workflows/tests.yml) roda em todo pull request para a `main` (ao abrir, reabrir ou receber novos commits): clona o projeto, instala as dependências, inicia a API, aguarda `GET /health` a cada 1 segundo e executa `npm test`. A `main` está protegida: só recebe código via PR e o check **Testes automatizados (npm test)** é obrigatório, então um PR com testes falhando não pode ser mesclado (a regra vale também para administradores).
+
+### Evidência: PR com testes falhando
+
+O [PR #2](https://github.com/jlateles/compras-api/pull/2) foi aberto de propósito com um bug (o preço do produto passou a ser devolvido como texto, em desacordo com o schema do Swagger). A pipeline falhou e o botão de merge ficou bloqueado.
+
+1. PR aberto com o check obrigatório falhando:
+
+   ![PR com check falhando](evidencias/pipeline-pr-falhando/01-pr-aberto-com-check-falhando.jpg)
+
+2. Botão "Merge pull request" desabilitado:
+
+   ![Merge bloqueado](evidencias/pipeline-pr-falhando/02-merge-bloqueado.jpg)
+
+3. Log da execução: o schema detecta `must be number` e o processo termina com `exit code 1`:
+
+   ![Log da pipeline](evidencias/pipeline-pr-falhando/03-log-da-pipeline-falha.jpg)
+
 ## Notas finais
 
 - O `JWT_SECRET` padrão serve apenas para desenvolvimento; defina outro fora dele.
