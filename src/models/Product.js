@@ -3,7 +3,7 @@ class Product {
     this.id = id;
     this.name = name;
     this.description = description;
-    this.price = price; // em reais
+    this.price = String(price); // BUG PROPOSITAL: preço como texto (quebra o schema do Swagger)
     this.stock = stock;
   }
 }
