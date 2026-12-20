@@ -9,6 +9,8 @@ const { createLogger } = require('../utils/logger');
 const log = createLogger('Database');
 
 function seed() {
+  // Multiplicador de estoque, usado só nos testes de carga (padrão 1 = estoque normal).
+  const stockMultiplier = Number(process.env.SEED_STOCK_MULTIPLIER) || 1;
   const hash = (p) => bcrypt.hashSync(p, config.bcryptRounds);
 
   const ana = userRepository.create({
@@ -32,7 +34,7 @@ function seed() {
     { name: 'Azeite 500ml', description: 'Azeite extra virgem', price: 39.9, stock: 40 },
     { name: 'Macarrão 500g', description: 'Espaguete', price: 6.3, stock: 120 },
     { name: 'Produto Esgotado', description: 'Usado para testar estoque zerado', price: 10, stock: 0 },
-  ].map((d) => productRepository.create(d));
+  ].map((d) => productRepository.create({ ...d, stock: d.stock * stockMultiplier }));
 
   // Compras de teste (decrementam estoque como uma compra real)
   const buy = (user, lines) => {

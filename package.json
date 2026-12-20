@@ -11,7 +11,8 @@
     "test:auth": "mocha \"test/auth/**/*.test.js\"",
     "test:products": "mocha \"test/products/**/*.test.js\"",
     "test:purchases": "mocha \"test/purchases/**/*.test.js\"",
-    "test:console": "mocha \"test/**/*.test.js\" --reporter spec"
+    "test:console": "mocha \"test/**/*.test.js\" --reporter spec",
+    "perf": "node k6/run.js"
   },
   "engines": {
     "node": ">=18"

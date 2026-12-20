@@ -3,3 +3,7 @@ logs/
 .env
 .env
 reports/
+k6/reports/api-logs/
+
+# Relatório do k6 é evidência e fica versionado (logs da API não)
+!k6/reports/
