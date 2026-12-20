@@ -1,0 +1,355 @@
+{
+    "metrics": {
+        "http_req_duration{scenario:get_purchases_id}": {
+            "med": 3.407,
+            "max": 13.0723,
+            "p(90)": 5.9104500000000035,
+            "p(95)": 6.695325,
+            "avg": 3.6161900877193003,
+            "min": 0.3954,
+            "thresholds": {
+                "p(95)<200": false
+            }
+        },
+        "http_req_connecting": {
+            "avg": 0.053576674698795214,
+            "min": 0,
+            "med": 0,
+            "max": 5.3676,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "iteration_duration": {
+            "p(95)": 1742.83713,
+            "avg": 1110.9064658833445,
+            "min": 1000.0529,
+            "med": 1005.0754,
+            "max": 2329.6167,
+            "p(90)": 1686.9593
+        },
+        "http_req_duration{scenario:get_products}": {
+            "p(90)": 5.353640000000001,
+            "p(95)": 6.234579999999999,
+            "avg": 2.9085844541484724,
+            "min": 0.5031,
+            "med": 2.5362,
+            "max": 13.2325,
+            "thresholds": {
+                "p(95)<200": false
+            }
+        },
+        "iterations": {
+            "count": 8298,
+            "rate": 35.11194690238863
+        },
+        "http_req_duration{scenario:post_auth_login}": {
+            "med": 700.4558999999999,
+            "max": 1250.6424,
+            "p(90)": 769.9582,
+            "p(95)": 780.80336,
+            "avg": 631.0331973389355,
+            "min": 26.542,
+            "thresholds": {
+                "p(95)<200": true
+            }
+        },
+        "http_req_waiting": {
+            "avg": 109.3027509156627,
+            "min": 0,
+            "med": 3.71655,
+            "max": 1328.0746,
+            "p(90)": 685.52166,
+            "p(95)": 741.934175
+        },
+        "http_req_failed{scenario:get_products_id}": {
+            "passes": 0,
+            "fails": 1143,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "http_req_duration{scenario:post_purchases}": {
+            "avg": 4.1206284210526265,
+            "min": 0.5029,
+            "med": 3.7304000000000004,
+            "max": 18.0478,
+            "p(90)": 6.87938,
+            "p(95)": 8.464789999999997,
+            "thresholds": {
+                "p(95)<200": false
+            }
+        },
+        "http_req_failed{scenario:post_auth_register}": {
+            "fails": 742,
+            "passes": 0,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "http_req_sending": {
+            "avg": 0.01581921686746988,
+            "min": 0,
+            "med": 0,
+            "max": 8.8141,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "http_req_duration{expected_response:true}": {
+            "max": 1328.0746,
+            "p(90)": 685.56553,
+            "p(95)": 742.0224449999998,
+            "avg": 109.81147034939762,
+            "min": 0,
+            "med": 3.9713
+        },
+        "http_req_failed{scenario:get_purchases}": {
+            "passes": 0,
+            "fails": 1129,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "http_req_failed{scenario:get_health}": {
+            "passes": 0,
+            "fails": 1145,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "vus": {
+            "value": 20,
+            "min": 0,
+            "max": 50
+        },
+        "data_received": {
+            "count": 419267401,
+            "rate": 1774077.4550270524
+        },
+        "http_req_duration{scenario:post_auth_register}": {
+            "med": 694.5417,
+            "max": 1328.0746,
+            "p(90)": 849.89368,
+            "p(95)": 888.81129,
+            "avg": 575.5035592991914,
+            "min": 14.4612,
+            "thresholds": {
+                "p(95)<200": true
+            }
+        },
+        "checks": {
+            "passes": 8300,
+            "fails": 0,
+            "value": 1
+        },
+        "http_req_failed{scenario:get_products}": {
+            "passes": 0,
+            "fails": 1145,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "http_req_failed{scenario:get_purchases_id}": {
+            "passes": 0,
+            "fails": 1140,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "http_req_duration": {
+            "avg": 109.81147034939762,
+            "min": 0,
+            "med": 3.9713,
+            "max": 1328.0746,
+            "p(90)": 685.56553,
+            "p(95)": 742.0224449999998
+        },
+        "http_req_duration{scenario:get_health}": {
+            "p(90)": 3.188040000000002,
+            "p(95)": 4.01436,
+            "avg": 1.5652422707423579,
+            "min": 0,
+            "med": 1.2094,
+            "max": 12.5003,
+            "thresholds": {
+                "p(95)<200": false
+            }
+        },
+        "http_req_failed{scenario:post_purchases}": {
+            "passes": 0,
+            "fails": 1140,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "http_req_receiving": {
+            "p(95)": 1.1089299999999995,
+            "avg": 0.4929002168674703,
+            "min": 0,
+            "med": 0,
+            "max": 25.8593,
+            "p(90)": 0.9928600000000002
+        },
+        "data_sent": {
+            "count": 2366728,
+            "rate": 10014.512878813743
+        },
+        "http_req_failed{scenario:post_auth_login}": {
+            "fails": 714,
+            "passes": 0,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "http_req_duration{scenario:get_products_id}": {
+            "avg": 3.17362887139108,
+            "min": 0.5028,
+            "med": 2.7716,
+            "max": 13.5688,
+            "p(90)": 5.6343,
+            "p(95)": 6.996729999999998,
+            "thresholds": {
+                "p(95)<200": false
+            }
+        },
+        "http_req_blocked": {
+            "p(90)": 0,
+            "p(95)": 0.32084499999999355,
+            "avg": 0.0661189759036145,
+            "min": 0,
+            "med": 0,
+            "max": 32.4284
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 8300,
+            "value": 0
+        },
+        "http_req_tls_handshaking": {
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0
+        },
+        "http_req_duration{scenario:get_purchases}": {
+            "avg": 14.110955713020376,
+            "min": 3.3154,
+            "med": 12.6666,
+            "max": 43.6699,
+            "p(90)": 25.21214000000001,
+            "p(95)": 29.24711999999999,
+            "thresholds": {
+                "p(95)<200": false
+            }
+        },
+        "vus_max": {
+            "value": 50,
+            "min": 50,
+            "max": 50
+        },
+        "http_reqs": {
+            "count": 8300,
+            "rate": 35.12040965170229
+        }
+    },
+    "setup_data": {
+        "purchaseId": 1,
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImVtYWlsIjoiYW5hQHRlc3RlLmNvbSIsImlhdCI6MTc5Nzc5ODcwNiwiZXhwIjoxNzk3ODAyMzA2fQ.i6ACJJ7Hb4j2Nzc_uHe3nQETNoIKX8lznIYT23ztckA"
+    },
+    "root_group": {
+        "checks": {
+            "GET GET /health: status 200": {
+                "name": "GET GET /health: status 200",
+                "path": "::GET GET /health: status 200",
+                "id": "24c1f302e88ade6940d82acc29e28115",
+                "passes": 1145,
+                "fails": 0
+            },
+            "POST POST /auth/register: status 201": {
+                "path": "::POST POST /auth/register: status 201",
+                "id": "8ffb566f98c2963e0f5db11f607203a3",
+                "passes": 742,
+                "fails": 0,
+                "name": "POST POST /auth/register: status 201"
+            },
+            "POST POST /auth/login: status 200": {
+                "fails": 0,
+                "name": "POST POST /auth/login: status 200",
+                "path": "::POST POST /auth/login: status 200",
+                "id": "7085e17786a0e6c190eb1f23168cf8a3",
+                "passes": 714
+            },
+            "GET GET /products: status 200": {
+                "name": "GET GET /products: status 200",
+                "path": "::GET GET /products: status 200",
+                "id": "7a3002be4675f479bac0d881382961fe",
+                "passes": 1145,
+                "fails": 0
+            },
+            "GET GET /products/{id}: status 200": {
+                "name": "GET GET /products/{id}: status 200",
+                "path": "::GET GET /products/{id}: status 200",
+                "id": "3c7bcd52f94d46d71d45873250aa9b35",
+                "passes": 1143,
+                "fails": 0
+            },
+            "POST POST /purchases: status 201": {
+                "fails": 0,
+                "name": "POST POST /purchases: status 201",
+                "path": "::POST POST /purchases: status 201",
+                "id": "7d5adf6a9d3cf698941ef1575377b0c0",
+                "passes": 1140
+            },
+            "GET GET /purchases: status 200": {
+                "name": "GET GET /purchases: status 200",
+                "path": "::GET GET /purchases: status 200",
+                "id": "6081b53baa4043478971eff539e91b23",
+                "passes": 1129,
+                "fails": 0
+            },
+            "GET GET /purchases/{id}: status 200": {
+                "name": "GET GET /purchases/{id}: status 200",
+                "path": "::GET GET /purchases/{id}: status 200",
+                "id": "98c934d6bd250ece02810db9a0e64408",
+                "passes": 1140,
+                "fails": 0
+            }
+        },
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {
+            "setup": {
+                "groups": {},
+                "checks": {
+                    "POST POST /auth/login: status 200": {
+                        "passes": 1,
+                        "fails": 0,
+                        "name": "POST POST /auth/login: status 200",
+                        "path": "::setup::POST POST /auth/login: status 200",
+                        "id": "abfceb23eaaaadfa8691718691f89bd8"
+                    },
+                    "GET setup GET /purchases: status 200": {
+                        "name": "GET setup GET /purchases: status 200",
+                        "path": "::setup::GET setup GET /purchases: status 200",
+                        "id": "4d8651978289ffc306f78ad8468a0275",
+                        "passes": 1,
+                        "fails": 0
+                    }
+                },
+                "name": "setup",
+                "path": "::setup",
+                "id": "5c0f8025f7e0b6654089e5b00e950f1a"
+            }
+        }
+    }
+}

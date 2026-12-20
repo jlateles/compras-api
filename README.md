@@ -137,6 +137,35 @@ O [PR #2](https://github.com/jlateles/compras-api/pull/2) foi aberto de propósi
 
    ![Log da pipeline](evidencias/pipeline-pr-falhando/03-log-da-pipeline-falha.jpg)
 
+## Testes de performance (K6)
+
+Scripts em `k6/` (helpers em `k6/helpers`, operações em `k6/scenarios`, entrada em `k6/main.js`). Cobrem o fluxo principal (2xx) de cada operação, uma de cada vez, com **50 VUs**, **ramp-up de 5 s** (+20 s sustentados) e **threshold p(95) < 200 ms** por operação. Os dados vêm dos mesmos JSON de `test/data/`.
+
+```bash
+npm run perf   # sobe a API na porta 3100 (estoque x100), roda o k6 e gera o relatório
+```
+
+Saídas: `k6/reports/relatorio-k6.html` (relatório HTML) e `k6/reports/resumo.json`. O estoque ampliado vem da variável opcional `SEED_STOCK_MULTIPLIER` (padrão 1), usada para o teste de compras não esgotar o estoque.
+
+**Resultado (execução local, ~4 min, 8.300 requisições, 0% de erro, 100% dos checks):**
+
+| Operação | p95 | Limite 200 ms |
+|---|---|---|
+| GET /health | 4,0 ms | ✅ |
+| GET /products | 6,2 ms | ✅ |
+| GET /products/{id} | 7,0 ms | ✅ |
+| POST /purchases | 8,5 ms | ✅ |
+| GET /purchases | 29,2 ms | ✅ |
+| GET /purchases/{id} | 6,7 ms | ✅ |
+| POST /auth/login | **780,8 ms** | ❌ |
+| POST /auth/register | **888,8 ms** | ❌ |
+
+**Insights**
+- Seis das oito operações ficaram muito abaixo do limite (p95 entre 4 e 29 ms), sem nenhum erro.
+- Login e cadastro estouraram o limite em ~4x. Ambos usam `bcrypt` síncrono (`hashSync`/`compareSync`), que ocupa a thread única do Node: com 50 usuários simultâneos as requisições formam fila, e a latência média (~600 ms) passa a ser quase só espera.
+- `GET /purchases` é a mais lenta entre as leves (29 ms) porque a lista do usuário cresce a cada compra feita durante o teste.
+- Caminho de melhoria: usar o `bcrypt` nativo (que roda em thread pool, fora da thread principal) ou reduzir o custo do hash. O `bcryptjs` em JS puro continua usando a thread principal, mesmo na versão assíncrona.
+
 ## Notas finais
 
 - O `JWT_SECRET` padrão serve apenas para desenvolvimento; defina outro fora dele.
